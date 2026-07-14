@@ -323,16 +323,16 @@ export default function HeroScroll() {
             </div>
 
             {/* Central Elixir Game Title Text */}
-            <div className="flex flex-col items-center mt-12 sm:mt-16">
+            <div className="flex flex-col items-center mt-[clamp(3.5rem,15vh,19vh)]">
               {/* Top border line with glow */}
-              <div aria-hidden="true" className="w-24 sm:w-36 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent mb-2 shadow-[0_0_8px_rgba(255,255,255,0.4)] pointer-events-none select-none" />
-              <h1 className="text-4xl sm:text-7xl font-extrabold tracking-widest select-none text-shimmer drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]" style={{ fontFamily: 'sans-serif' }}>
+              <div aria-hidden="true" className="w-[clamp(7rem,18vw,20rem)] h-[clamp(2px,0.22vw,3px)] bg-gradient-to-r from-transparent via-white to-transparent mb-3 shadow-[0_0_8px_rgba(255,255,255,0.4)] pointer-events-none select-none" />
+              <h1 className="text-[clamp(2.25rem,6.5vw,7.5rem)] font-extrabold tracking-widest select-none text-shimmer drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)] leading-none" style={{ fontFamily: 'sans-serif' }}>
                 ELIXIR
               </h1>
               {/* Bottom border line with glow */}
-              <div aria-hidden="true" className="w-24 sm:w-36 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent mt-2 shadow-[0_0_8px_rgba(255,255,255,0.4)] pointer-events-none select-none" />
+              <div aria-hidden="true" className="w-[clamp(7rem,18vw,20rem)] h-[clamp(2px,0.22vw,3px)] bg-gradient-to-r from-transparent via-white to-transparent mt-3 shadow-[0_0_8px_rgba(255,255,255,0.4)] pointer-events-none select-none" />
 
-              <span className="text-[9px] sm:text-xs font-mono font-bold tracking-widest text-white/90 bg-black/40 px-3 py-1 rounded-full border border-white/20 mt-4 uppercase backdrop-blur-sm shadow-[0_0_12px_rgba(123,47,247,0.2)]">
+              <span className="text-[clamp(10px,1.1vw,15px)] font-mono font-bold tracking-widest text-white/90 bg-black/40 px-[clamp(0.6rem,1.5vw,1.6rem)] py-[clamp(0.25rem,0.5vw,0.6rem)] rounded-full border border-white/20 mt-[clamp(0.6rem,2.5vh,2rem)] uppercase backdrop-blur-sm shadow-[0_0_12px_rgba(123,47,247,0.2)]">
                 Decentralized Player Insights
               </span>
             </div>
