@@ -56,118 +56,121 @@ export default function HeroScroll() {
 
 
   return (
-    <div ref={containerRef} style={{ position: 'relative' }} className="relative h-[200vh] w-full">
+    <section ref={containerRef} id="home" style={{ position: 'relative' }} className="relative h-[200vh] w-full" aria-label="Hero and How It Works">
       {/* Sticky viewport containing the animation */}
       <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
 
-        {/* ===== OUTER BORDER DECORATIONS ===== */}
+        {/* ===== OUTER BORDER DECORATIONS (Decorative HUD / Ambient elements) ===== */}
+        <div aria-hidden="true" className="pointer-events-none select-none">
+          {/* Edge Runner Light Beams - traveling along all 4 edges */}
+          <div className="edge-runner-top z-[5]" />
+          <div className="edge-runner-top z-[5]" style={{ animationDelay: '3s' }} />
+          <div className="edge-runner-bottom z-[5]" />
+          <div className="edge-runner-bottom z-[5]" style={{ animationDelay: '4s' }} />
+          <div className="edge-runner-left z-[5]" />
+          <div className="edge-runner-left z-[5]" style={{ animationDelay: '3.5s' }} />
+          <div className="edge-runner-right z-[5]" />
+          <div className="edge-runner-right z-[5]" style={{ animationDelay: '4.5s' }} />
 
-        {/* Edge Runner Light Beams - traveling along all 4 edges */}
-        <div className="edge-runner-top z-[5]" />
-        <div className="edge-runner-top z-[5]" style={{ animationDelay: '3s' }} />
-        <div className="edge-runner-bottom z-[5]" />
-        <div className="edge-runner-bottom z-[5]" style={{ animationDelay: '4s' }} />
-        <div className="edge-runner-left z-[5]" />
-        <div className="edge-runner-left z-[5]" style={{ animationDelay: '3.5s' }} />
-        <div className="edge-runner-right z-[5]" />
-        <div className="edge-runner-right z-[5]" style={{ animationDelay: '4.5s' }} />
+          {/* Corner HUD Brackets */}
+          <div className="corner-hud corner-hud--tl z-[5]" />
+          <div className="corner-hud corner-hud--tr z-[5]" />
+          <div className="corner-hud corner-hud--bl z-[5]" />
+          <div className="corner-hud corner-hud--br z-[5]" />
 
-        {/* Corner HUD Brackets */}
-        <div className="corner-hud corner-hud--tl z-[5]" />
-        <div className="corner-hud corner-hud--tr z-[5]" />
-        <div className="corner-hud corner-hud--bl z-[5]" />
-        <div className="corner-hud corner-hud--br z-[5]" />
+          {/* Ambient Corner Glow Orbs */}
+          <div className="corner-orb z-[1] w-40 h-40 bg-twny-purple/30 -top-10 -left-10" />
+          <div className="corner-orb z-[1] w-32 h-32 bg-twny-pink/25 -top-8 -right-8" style={{ animationDelay: '1.5s' }} />
+          <div className="corner-orb z-[1] w-36 h-36 bg-twny-blue/25 -bottom-10 -left-10" style={{ animationDelay: '3s' }} />
+          <div className="corner-orb z-[1] w-28 h-28 bg-twny-yellow/15 -bottom-8 -right-8" style={{ animationDelay: '4.5s' }} />
 
-        {/* Ambient Corner Glow Orbs */}
-        <div className="corner-orb z-[1] w-40 h-40 bg-twny-purple/30 -top-10 -left-10" />
-        <div className="corner-orb z-[1] w-32 h-32 bg-twny-pink/25 -top-8 -right-8" style={{ animationDelay: '1.5s' }} />
-        <div className="corner-orb z-[1] w-36 h-36 bg-twny-blue/25 -bottom-10 -left-10" style={{ animationDelay: '3s' }} />
-        <div className="corner-orb z-[1] w-28 h-28 bg-twny-yellow/15 -bottom-8 -right-8" style={{ animationDelay: '4.5s' }} />
+          {/* Data Stream Rain Lines (left side) */}
+          <div className="data-stream z-[2] left-[4%]" style={{ animationDelay: '0s', height: '40px' }} />
+          <div className="data-stream z-[2] left-[6%]" style={{ animationDelay: '1.2s', height: '25px' }} />
+          <div className="data-stream z-[2] left-[8%]" style={{ animationDelay: '2.5s', height: '35px' }} />
+          <div className="data-stream z-[2] left-[2%]" style={{ animationDelay: '3.8s', height: '20px' }} />
+          {/* Data Stream Rain Lines (right side) */}
+          <div className="data-stream z-[2] right-[4%]" style={{ animationDelay: '0.6s', height: '30px', background: 'linear-gradient(180deg, transparent, rgba(247,37,133,0.3), transparent)' }} />
+          <div className="data-stream z-[2] right-[6%]" style={{ animationDelay: '1.8s', height: '45px', background: 'linear-gradient(180deg, transparent, rgba(247,37,133,0.3), transparent)' }} />
+          <div className="data-stream z-[2] right-[8%]" style={{ animationDelay: '3.2s', height: '28px', background: 'linear-gradient(180deg, transparent, rgba(247,37,133,0.3), transparent)' }} />
+          <div className="data-stream z-[2] right-[2%]" style={{ animationDelay: '4.4s', height: '22px', background: 'linear-gradient(180deg, transparent, rgba(247,37,133,0.3), transparent)' }} />
 
-        {/* Data Stream Rain Lines (left side) */}
-        <div className="data-stream z-[2] left-[4%]" style={{ animationDelay: '0s', height: '40px' }} />
-        <div className="data-stream z-[2] left-[6%]" style={{ animationDelay: '1.2s', height: '25px' }} />
-        <div className="data-stream z-[2] left-[8%]" style={{ animationDelay: '2.5s', height: '35px' }} />
-        <div className="data-stream z-[2] left-[2%]" style={{ animationDelay: '3.8s', height: '20px' }} />
-        {/* Data Stream Rain Lines (right side) */}
-        <div className="data-stream z-[2] right-[4%]" style={{ animationDelay: '0.6s', height: '30px', background: 'linear-gradient(180deg, transparent, rgba(247,37,133,0.3), transparent)' }} />
-        <div className="data-stream z-[2] right-[6%]" style={{ animationDelay: '1.8s', height: '45px', background: 'linear-gradient(180deg, transparent, rgba(247,37,133,0.3), transparent)' }} />
-        <div className="data-stream z-[2] right-[8%]" style={{ animationDelay: '3.2s', height: '28px', background: 'linear-gradient(180deg, transparent, rgba(247,37,133,0.3), transparent)' }} />
-        <div className="data-stream z-[2] right-[2%]" style={{ animationDelay: '4.4s', height: '22px', background: 'linear-gradient(180deg, transparent, rgba(247,37,133,0.3), transparent)' }} />
+          {/* Crosshair Markers at edge midpoints */}
+          <div className="crosshair z-[3] left-[8px] top-1/2 -translate-y-1/2" />
+          <div className="crosshair z-[3] right-[8px] top-1/2 -translate-y-1/2" style={{ animationDelay: '2s' }} />
+          <div className="crosshair z-[3] top-[8px] left-1/2 -translate-x-1/2" style={{ animationDelay: '1s' }} />
+          <div className="crosshair z-[3] bottom-[8px] left-1/2 -translate-x-1/2" style={{ animationDelay: '3s' }} />
 
-        {/* Crosshair Markers at edge midpoints */}
-        <div className="crosshair z-[3] left-[8px] top-1/2 -translate-y-1/2" />
-        <div className="crosshair z-[3] right-[8px] top-1/2 -translate-y-1/2" style={{ animationDelay: '2s' }} />
-        <div className="crosshair z-[3] top-[8px] left-1/2 -translate-x-1/2" style={{ animationDelay: '1s' }} />
-        <div className="crosshair z-[3] bottom-[8px] left-1/2 -translate-x-1/2" style={{ animationDelay: '3s' }} />
+          {/* Diamond Accent Decorations scattered on outer edges */}
+          <div className="diamond-deco z-[3] top-[20%] left-[12px]" style={{ animationDelay: '0s' }} />
+          <div className="diamond-deco z-[3] top-[70%] left-[10px]" style={{ animationDelay: '1.5s', borderColor: 'rgba(67,97,238,0.4)' }} />
+          <div className="diamond-deco z-[3] top-[30%] right-[12px]" style={{ animationDelay: '0.8s', borderColor: 'rgba(255,214,10,0.4)' }} />
+          <div className="diamond-deco z-[3] top-[80%] right-[10px]" style={{ animationDelay: '2.2s' }} />
+          <div className="diamond-deco z-[3] bottom-[35%] left-[20px]" style={{ animationDelay: '1s', borderColor: 'rgba(123,47,247,0.4)' }} />
+          <div className="diamond-deco z-[3] bottom-[40%] right-[18px]" style={{ animationDelay: '2.8s', borderColor: 'rgba(67,97,238,0.4)' }} />
 
-        {/* Diamond Accent Decorations scattered on outer edges */}
-        <div className="diamond-deco z-[3] top-[20%] left-[12px]" style={{ animationDelay: '0s' }} />
-        <div className="diamond-deco z-[3] top-[70%] left-[10px]" style={{ animationDelay: '1.5s', borderColor: 'rgba(67,97,238,0.4)' }} />
-        <div className="diamond-deco z-[3] top-[30%] right-[12px]" style={{ animationDelay: '0.8s', borderColor: 'rgba(255,214,10,0.4)' }} />
-        <div className="diamond-deco z-[3] top-[80%] right-[10px]" style={{ animationDelay: '2.2s' }} />
-        <div className="diamond-deco z-[3] bottom-[35%] left-[20px]" style={{ animationDelay: '1s', borderColor: 'rgba(123,47,247,0.4)' }} />
-        <div className="diamond-deco z-[3] bottom-[40%] right-[18px]" style={{ animationDelay: '2.8s', borderColor: 'rgba(67,97,238,0.4)' }} />
+          {/* Coordinate Labels (gaming HUD style) */}
+          <span className="coord-label z-[4] top-[22px] left-[22px]">00.x1</span>
+          <span className="coord-label z-[4] top-[22px] right-[22px]" style={{ animationDelay: '1.2s', color: 'rgba(247,37,133,0.25)' }}>ff.a9</span>
+          <span className="coord-label z-[4] bottom-[22px] left-[22px]" style={{ animationDelay: '2.4s', color: 'rgba(67,97,238,0.25)' }}>0b.09</span>
+          <span className="coord-label z-[4] bottom-[22px] right-[22px]" style={{ animationDelay: '3.6s', color: 'rgba(255,214,10,0.2)' }}>7b.2f</span>
 
-        {/* Coordinate Labels (gaming HUD style) */}
-        <span className="coord-label z-[4] top-[22px] left-[22px]">00.x1</span>
-        <span className="coord-label z-[4] top-[22px] right-[22px]" style={{ animationDelay: '1.2s', color: 'rgba(247,37,133,0.25)' }}>ff.a9</span>
-        <span className="coord-label z-[4] bottom-[22px] left-[22px]" style={{ animationDelay: '2.4s', color: 'rgba(67,97,238,0.25)' }}>0b.09</span>
-        <span className="coord-label z-[4] bottom-[22px] right-[22px]" style={{ animationDelay: '3.6s', color: 'rgba(255,214,10,0.2)' }}>7b.2f</span>
+          {/* Edge Accent Lines - thin glowing lines along each border */}
+          <div className="edge-accent z-[2] top-0 left-[10%] w-[30%] h-[1px] bg-gradient-to-r from-transparent via-twny-purple/20 to-transparent" />
+          <div className="edge-accent z-[2] top-0 right-[10%] w-[20%] h-[1px] bg-gradient-to-r from-transparent via-twny-pink/20 to-transparent" style={{ animationDelay: '2.5s' }} />
+          <div className="edge-accent z-[2] bottom-0 left-[15%] w-[25%] h-[1px] bg-gradient-to-r from-transparent via-twny-blue/20 to-transparent" style={{ animationDelay: '1.2s' }} />
+          <div className="edge-accent z-[2] bottom-0 right-[5%] w-[35%] h-[1px] bg-gradient-to-r from-transparent via-twny-purple/15 to-transparent" style={{ animationDelay: '3.8s' }} />
+          <div className="edge-accent z-[2] left-0 top-[15%] h-[20%] w-[1px] bg-gradient-to-b from-transparent via-twny-purple/20 to-transparent" style={{ animationDelay: '0.8s' }} />
+          <div className="edge-accent z-[2] left-0 bottom-[15%] h-[25%] w-[1px] bg-gradient-to-b from-transparent via-twny-blue/15 to-transparent" style={{ animationDelay: '4s' }} />
+          <div className="edge-accent z-[2] right-0 top-[20%] h-[15%] w-[1px] bg-gradient-to-b from-transparent via-twny-pink/20 to-transparent" style={{ animationDelay: '1.8s' }} />
+          <div className="edge-accent z-[2] right-0 bottom-[10%] h-[30%] w-[1px] bg-gradient-to-b from-transparent via-twny-yellow/10 to-transparent" style={{ animationDelay: '3s' }} />
+        </div>
 
-        {/* Edge Accent Lines - thin glowing lines along each border */}
-        <div className="edge-accent z-[2] top-0 left-[10%] w-[30%] h-[1px] bg-gradient-to-r from-transparent via-twny-purple/20 to-transparent" />
-        <div className="edge-accent z-[2] top-0 right-[10%] w-[20%] h-[1px] bg-gradient-to-r from-transparent via-twny-pink/20 to-transparent" style={{ animationDelay: '2.5s' }} />
-        <div className="edge-accent z-[2] bottom-0 left-[15%] w-[25%] h-[1px] bg-gradient-to-r from-transparent via-twny-blue/20 to-transparent" style={{ animationDelay: '1.2s' }} />
-        <div className="edge-accent z-[2] bottom-0 right-[5%] w-[35%] h-[1px] bg-gradient-to-r from-transparent via-twny-purple/15 to-transparent" style={{ animationDelay: '3.8s' }} />
-        <div className="edge-accent z-[2] left-0 top-[15%] h-[20%] w-[1px] bg-gradient-to-b from-transparent via-twny-purple/20 to-transparent" style={{ animationDelay: '0.8s' }} />
-        <div className="edge-accent z-[2] left-0 bottom-[15%] h-[25%] w-[1px] bg-gradient-to-b from-transparent via-twny-blue/15 to-transparent" style={{ animationDelay: '4s' }} />
-        <div className="edge-accent z-[2] right-0 top-[20%] h-[15%] w-[1px] bg-gradient-to-b from-transparent via-twny-pink/20 to-transparent" style={{ animationDelay: '1.8s' }} />
-        <div className="edge-accent z-[2] right-0 bottom-[10%] h-[30%] w-[1px] bg-gradient-to-b from-transparent via-twny-yellow/10 to-transparent" style={{ animationDelay: '3s' }} />
-
-        {/* Background diagonal gradients (matching video background) */}
+        {/* Background diagonal gradients & decorative elements */}
         <div className="absolute inset-0 z-0 bg-[#0B0914]">
           {/* Cyber Grid Overlay */}
-          <div className="absolute inset-0 cyber-grid opacity-40" />
+          <div aria-hidden="true" className="absolute inset-0 cyber-grid opacity-40 pointer-events-none select-none" />
 
           {/* Rotating Geometric Decorations */}
-          <div className="absolute top-[10%] left-[8%] w-32 h-32 border border-twny-purple/10 rounded-lg animate-geo-rotate pointer-events-none" />
-          <div className="absolute top-[5%] right-[12%] w-24 h-24 border border-twny-pink/10 rounded-full animate-geo-rotate-reverse pointer-events-none" />
-          <div className="absolute bottom-[20%] left-[20%] w-16 h-16 border border-twny-blue/10 rotate-45 animate-geo-rotate pointer-events-none" />
-          <div className="absolute bottom-[15%] right-[18%] w-20 h-20 border border-twny-purple/8 rounded-lg animate-geo-rotate-reverse pointer-events-none" />
+          <div aria-hidden="true" className="absolute top-[10%] left-[8%] w-32 h-32 border border-twny-purple/10 rounded-lg animate-geo-rotate pointer-events-none select-none" />
+          <div aria-hidden="true" className="absolute top-[5%] right-[12%] w-24 h-24 border border-twny-pink/10 rounded-full animate-geo-rotate-reverse pointer-events-none select-none" />
+          <div aria-hidden="true" className="absolute bottom-[20%] left-[20%] w-16 h-16 border border-twny-blue/10 rotate-45 animate-geo-rotate pointer-events-none select-none" />
+          <div aria-hidden="true" className="absolute bottom-[15%] right-[18%] w-20 h-20 border border-twny-purple/8 rounded-lg animate-geo-rotate-reverse pointer-events-none select-none" />
 
           {/* Floating Sparkle Stars */}
-          <div className="absolute top-[15%] left-[25%] w-2 h-2 bg-twny-yellow rounded-full animate-sparkle pointer-events-none" style={{ animationDelay: '0s' }} />
-          <div className="absolute top-[30%] right-[20%] w-1.5 h-1.5 bg-twny-pink rounded-full animate-sparkle pointer-events-none" style={{ animationDelay: '0.8s' }} />
-          <div className="absolute top-[60%] left-[15%] w-1 h-1 bg-twny-blue rounded-full animate-sparkle pointer-events-none" style={{ animationDelay: '1.6s' }} />
-          <div className="absolute top-[45%] right-[30%] w-2 h-2 bg-white rounded-full animate-sparkle pointer-events-none" style={{ animationDelay: '2s' }} />
-          <div className="absolute bottom-[25%] left-[40%] w-1.5 h-1.5 bg-twny-yellow rounded-full animate-sparkle pointer-events-none" style={{ animationDelay: '1.2s' }} />
-          <div className="absolute top-[20%] right-[45%] w-1 h-1 bg-twny-purple rounded-full animate-sparkle pointer-events-none" style={{ animationDelay: '0.4s' }} />
+          <div aria-hidden="true" className="absolute top-[15%] left-[25%] w-2 h-2 bg-twny-yellow rounded-full animate-sparkle pointer-events-none select-none" style={{ animationDelay: '0s' }} />
+          <div aria-hidden="true" className="absolute top-[30%] right-[20%] w-1.5 h-1.5 bg-twny-pink rounded-full animate-sparkle pointer-events-none select-none" style={{ animationDelay: '0.8s' }} />
+          <div aria-hidden="true" className="absolute top-[60%] left-[15%] w-1 h-1 bg-twny-blue rounded-full animate-sparkle pointer-events-none select-none" style={{ animationDelay: '1.6s' }} />
+          <div aria-hidden="true" className="absolute top-[45%] right-[30%] w-2 h-2 bg-white rounded-full animate-sparkle pointer-events-none select-none" style={{ animationDelay: '2s' }} />
+          <div aria-hidden="true" className="absolute bottom-[25%] left-[40%] w-1.5 h-1.5 bg-twny-yellow rounded-full animate-sparkle pointer-events-none select-none" style={{ animationDelay: '1.2s' }} />
+          <div aria-hidden="true" className="absolute top-[20%] right-[45%] w-1.5 h-1.5 bg-twny-purple rounded-full animate-sparkle pointer-events-none select-none" style={{ animationDelay: '0.4s' }} />
 
           {/* Drifting ambient particles */}
-          <div className="absolute bottom-[10%] left-[10%] w-1 h-1 bg-twny-purple/40 rounded-full animate-drift pointer-events-none" style={{ animationDelay: '0s' }} />
-          <div className="absolute bottom-[20%] left-[50%] w-1.5 h-1.5 bg-twny-pink/30 rounded-full animate-drift pointer-events-none" style={{ animationDelay: '2s' }} />
-          <div className="absolute bottom-[5%] right-[25%] w-1 h-1 bg-twny-blue/40 rounded-full animate-drift pointer-events-none" style={{ animationDelay: '4s' }} />
+          <div aria-hidden="true" className="absolute bottom-[10%] left-[10%] w-1 h-1 bg-twny-purple/40 rounded-full animate-drift pointer-events-none select-none" style={{ animationDelay: '0s' }} />
+          <div aria-hidden="true" className="absolute bottom-[20%] left-[50%] w-1.5 h-1.5 bg-twny-pink/30 rounded-full animate-drift pointer-events-none select-none" style={{ animationDelay: '2s' }} />
+          <div aria-hidden="true" className="absolute bottom-[5%] right-[25%] w-1 h-1 bg-twny-blue/40 rounded-full animate-drift pointer-events-none select-none" style={{ animationDelay: '4s' }} />
 
           {/* Faint Face Silhouettes in the background */}
           <motion.div
+            aria-hidden="true"
             style={{ opacity: silhouetteOpacity }}
             className="absolute left-[-10%] top-[20%] w-[45%] aspect-square max-w-[500px] pointer-events-none select-none"
           >
             <img
               src="/src/assets/images/standing_gr.png"
-              alt="Silhouette Left"
+              alt=""
               className="w-full h-full object-contain filter grayscale brightness-200"
             />
           </motion.div>
 
           <motion.div
+            aria-hidden="true"
             style={{ opacity: silhouetteOpacity }}
             className="absolute right-[-10%] top-[20%] w-[45%] aspect-square max-w-[500px] pointer-events-none select-none"
           >
             <img
               src="/src/assets/images/robot_front.png"
-              alt="Silhouette Right"
+              alt=""
               className="w-full h-full object-contain filter grayscale scale-x-[-1] brightness-200"
             />
           </motion.div>
@@ -194,8 +197,9 @@ export default function HeroScroll() {
 
         {/* --- OUTER SIDE CHARACTERS (Slide in as card shrinks) --- */}
 
-        {/* Left Side: Hanging Man (from men.jpg) */}
+        {/* Left Side: Hanging Man */}
         <motion.div
+          aria-hidden="true"
           style={{ y: hangingLeftY }}
           className="absolute left-[8%] top-0 z-30 w-20 sm:w-28 flex flex-col items-center pointer-events-none select-none"
         >
@@ -203,35 +207,38 @@ export default function HeroScroll() {
           <div className="w-[3px] h-[900px] mb-[-4px] bg-gradient-to-b from-twny-purple/60 via-twny-pink/40 to-twny-purple/20 rounded-full rope-glow" />
           <img
             src="/src/assets/images/men_processed.png"
-            alt="Hanging Man Left"
+            alt=""
             className="w-full h-auto filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)] drop-shadow-[0_0_12px_rgba(123,47,247,0.3)]"
           />
         </motion.div>
 
         <motion.div
+          aria-hidden="true"
           style={{ x: charLeftX, y: charLeftY }}
           className="absolute left-[2%] bottom-[2%] z-30 w-32 sm:w-48 md:w-56 pointer-events-none select-none"
         >
           <img
             src="/src/assets/images/gamer_girl.png"
-            alt="Gamer Girl"
+            alt=""
             className="w-full h-auto filter drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)]"
           />
         </motion.div>
 
         <motion.div
+          aria-hidden="true"
           style={{ x: charLeftX }}
           className="absolute left-[15%] bottom-[15%] z-20 w-16 sm:w-24 pointer-events-none select-none hidden sm:block"
         >
           <img
             src="/src/assets/images/scientist_tablet_man.png"
-            alt="Scientist Left"
+            alt=""
             className="w-full h-auto"
           />
         </motion.div>
 
-        {/* Right Side: Hanging Girl (from girl.jpg) */}
+        {/* Right Side: Hanging Girl */}
         <motion.div
+          aria-hidden="true"
           style={{ y: hangingRightY }}
           className="absolute right-[8%] top-0 z-30 w-20 sm:w-28 flex flex-col items-center pointer-events-none select-none"
         >
@@ -239,29 +246,31 @@ export default function HeroScroll() {
           <div className="w-[3px] h-[900px] mb-[-4px] bg-gradient-to-b from-twny-pink/60 via-twny-purple/40 to-twny-pink/20 rounded-full rope-glow" />
           <img
             src="/src/assets/images/girl_processed.png"
-            alt="Hanging Girl Right"
+            alt=""
             className="w-full h-auto filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)] drop-shadow-[0_0_12px_rgba(247,37,133,0.3)]"
           />
         </motion.div>
 
         <motion.div
+          aria-hidden="true"
           style={{ x: charRightX, y: charRightY }}
           className="absolute right-[2%] bottom-[2%] z-30 w-28 sm:w-40 md:w-48 pointer-events-none select-none"
         >
           <img
             src="/src/assets/images/gamer_boy.png"
-            alt="Gamer Boy"
+            alt=""
             className="w-full h-auto filter drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)]"
           />
         </motion.div>
 
         <motion.div
+          aria-hidden="true"
           style={{ x: charRightX }}
           className="absolute right-[15%] bottom-[15%] z-20 w-16 sm:w-24 pointer-events-none select-none hidden sm:block"
         >
           <img
             src="/src/assets/images/scientist_tablet_woman.png"
-            alt="Scientist Right"
+            alt=""
             className="w-full h-auto"
           />
         </motion.div>
@@ -279,10 +288,10 @@ export default function HeroScroll() {
           className="relative bg-[#161224] overflow-hidden z-10 flex items-center justify-center"
         >
           {/* Card background image */}
-          <div className="absolute inset-0 z-0">
+          <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none select-none">
             <img
               src="/src/assets/images/background.jpg"
-              alt="Hero Background"
+              alt=""
               className="w-full h-full object-cover"
             />
             {/* Subtle overlay to ensure text readability */}
@@ -290,8 +299,8 @@ export default function HeroScroll() {
           </div>
 
           {/* Scan line effect */}
-          <div className="hero-scanline z-[1]" style={{ animationDelay: '0s' }} />
-          <div className="hero-scanline z-[1]" style={{ animationDelay: '2.5s' }} />
+          <div aria-hidden="true" className="hero-scanline z-[1] pointer-events-none select-none" style={{ animationDelay: '0s' }} />
+          <div aria-hidden="true" className="hero-scanline z-[1] pointer-events-none select-none" style={{ animationDelay: '2.5s' }} />
 
           {/* 1. HERO CONTENT LAYER (Visible at scrollProgress=0, Fades out) */}
           <motion.div
@@ -299,11 +308,11 @@ export default function HeroScroll() {
             className="absolute inset-0 z-10 flex flex-col items-center justify-between p-6 sm:p-10 pointer-events-auto"
           >
             {/* Health / badge indicator on left */}
-            <div className="absolute left-4 sm:left-6 top-[25%] flex flex-col items-center space-y-2">
+            <div aria-hidden="true" className="absolute left-4 sm:left-6 top-[25%] flex flex-col items-center space-y-2 pointer-events-none select-none">
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-black bg-twny-purple shadow-neo overflow-hidden flex items-center justify-center animate-badge-pulse">
                 <img
                   src="/src/assets/images/standing_gr.png"
-                  alt="Badge Profile"
+                  alt=""
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -316,12 +325,12 @@ export default function HeroScroll() {
             {/* Central Elixir Game Title Text */}
             <div className="flex flex-col items-center mt-12 sm:mt-16">
               {/* Top border line with glow */}
-              <div className="w-24 sm:w-36 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent mb-2 shadow-[0_0_8px_rgba(255,255,255,0.4)]" />
+              <div aria-hidden="true" className="w-24 sm:w-36 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent mb-2 shadow-[0_0_8px_rgba(255,255,255,0.4)] pointer-events-none select-none" />
               <h1 className="text-4xl sm:text-7xl font-extrabold tracking-widest select-none text-shimmer drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]" style={{ fontFamily: 'sans-serif' }}>
                 ELIXIR
               </h1>
               {/* Bottom border line with glow */}
-              <div className="w-24 sm:w-36 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent mt-2 shadow-[0_0_8px_rgba(255,255,255,0.4)]" />
+              <div aria-hidden="true" className="w-24 sm:w-36 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent mt-2 shadow-[0_0_8px_rgba(255,255,255,0.4)] pointer-events-none select-none" />
 
               <span className="text-[9px] sm:text-xs font-mono font-bold tracking-widest text-white/90 bg-black/40 px-3 py-1 rounded-full border border-white/20 mt-4 uppercase backdrop-blur-sm shadow-[0_0_12px_rgba(123,47,247,0.2)]">
                 Decentralized Player Insights
@@ -329,21 +338,21 @@ export default function HeroScroll() {
             </div>
 
             {/* Left/Right Character Overlay */}
-            <div className="absolute bottom-0 inset-x-0 h-[45%] flex justify-between px-6 pointer-events-none select-none overflow-hidden">
+            <div aria-hidden="true" className="absolute bottom-0 inset-x-0 h-[45%] flex justify-between px-6 pointer-events-none select-none overflow-hidden">
               <img
                 src="/src/assets/images/player.png"
-                alt="Sword Player Hero"
+                alt=""
                 className="h-full w-auto object-contain filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.4)]"
               />
               <img
                 src="/src/assets/images/owl.png"
-                alt="Cyber Owl Hero"
+                alt=""
                 className="h-[75%] w-auto object-contain self-center filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.4)] animate-float"
               />
             </div>
 
             {/* Scroll Indicator badge - orbital style */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-1 text-white/60 text-[10px] font-bold tracking-widest uppercase">
+            <div aria-hidden="true" className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-1 text-white/60 text-[10px] font-bold tracking-widest uppercase pointer-events-none select-none">
               <div className="relative w-6 h-6 flex items-center justify-center">
                 <span className="animate-bounce text-sm">↓</span>
                 <div className="absolute w-1.5 h-1.5 bg-twny-pink rounded-full animate-orbit" />
@@ -366,10 +375,11 @@ export default function HeroScroll() {
                 loop
                 muted
                 playsInline
+                aria-label="Twny Labs Promotional video preview"
               />
               {/* Overlay elements */}
-              <div className="absolute inset-0 bg-gradient-to-t from-twny-dark via-transparent to-transparent" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center space-y-2 pointer-events-none">
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-twny-dark via-transparent to-transparent pointer-events-none select-none" />
+              <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center space-y-2 pointer-events-none select-none">
                 <div className="w-14 h-14 rounded-full border-3 border-white bg-twny-purple/30 backdrop-blur-sm flex items-center justify-center shadow-lg">
                   <div className="w-0 h-0 border-t-8 border-t-transparent border-l-[14px] border-l-white border-b-8 border-b-transparent ml-1" />
                 </div>
@@ -383,6 +393,6 @@ export default function HeroScroll() {
         </motion.div>
 
       </div>
-    </div>
+    </section>
   )
 }

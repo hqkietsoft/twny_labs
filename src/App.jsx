@@ -15,20 +15,23 @@ function App() {
       {/* Navigation bar */}
       <Navbar />
 
-      {/* Hero & How It Works (morphing scroll section) */}
-      <div data-snap-section className="w-full">
-        <HeroScroll />
-      </div>
+      {/* Main content area containing page sections */}
+      <main className="w-full">
+        {/* Hero & How It Works (morphing scroll section) */}
+        <section data-snap-section className="w-full">
+          <HeroScroll />
+        </section>
 
-      {/* Insights Section (X-Ray Telemetry Scanner) */}
-      <div data-snap-section className="w-full">
-        <Insights />
-      </div>
+        {/* Insights Section (X-Ray Telemetry Scanner) */}
+        <section data-snap-section className="w-full">
+          <Insights />
+        </section>
 
-      {/* Product Section (Telemetry vs Combat Mode) */}
-      <div data-snap-section className="w-full">
-        <ProductSection />
-      </div>
+        {/* Product Section (Telemetry vs Combat Mode) */}
+        <section data-snap-section className="w-full">
+          <ProductSection />
+        </section>
+      </main>
 
       {/* Footer & Final CTA (Mascots waving/jumping) */}
       <div data-snap-section className="w-full">

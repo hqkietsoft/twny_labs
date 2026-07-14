@@ -13,7 +13,7 @@ export default function ProductDisplay() {
             Features
           </span>
           <span className="text-twny-yellow text-sm font-bold flex items-center">
-            <span className="w-2 h-2 rounded-full bg-twny-yellow mr-2 animate-ping" />
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-twny-yellow mr-2 animate-ping" />
             Live Sync
           </span>
         </div>
@@ -30,8 +30,11 @@ export default function ProductDisplay() {
         </p>
 
         {/* Interactive Mode Toggle */}
-        <div className="flex bg-twny-dark border-2 border-black p-1.5 rounded-2xl shadow-neo w-full max-w-sm">
+        <div role="tablist" aria-label="Product Visual Modes" className="flex bg-twny-dark border-2 border-black p-1.5 rounded-2xl shadow-neo w-full max-w-sm">
           <button
+            role="tab"
+            aria-selected={activeMode === 'telemetry'}
+            aria-controls="mode-visual-panel"
             onClick={() => setActiveMode('telemetry')}
             className={`flex-1 py-3 px-4 rounded-xl text-sm font-bold transition-all duration-200 ${
               activeMode === 'telemetry'
@@ -42,6 +45,9 @@ export default function ProductDisplay() {
             Telemetry Mode
           </button>
           <button
+            role="tab"
+            aria-selected={activeMode === 'ingame'}
+            aria-controls="mode-visual-panel"
             onClick={() => setActiveMode('ingame')}
             className={`flex-1 py-3 px-4 rounded-xl text-sm font-bold transition-all duration-200 ${
               activeMode === 'ingame'
@@ -65,16 +71,22 @@ export default function ProductDisplay() {
 
       {/* Right visual scene column */}
       <div className="w-full lg:w-1/2 flex items-center justify-center">
-        <div className="relative w-full max-w-[400px] aspect-[4/5] bg-twny-card/40 border-3 border-black rounded-3xl shadow-neo p-6 overflow-hidden flex items-center justify-center">
+        <div 
+          id="mode-visual-panel"
+          role="tabpanel"
+          aria-label="Product Mode Visualizer"
+          className="relative w-full max-w-[400px] aspect-[4/5] bg-twny-card/40 border-3 border-black rounded-3xl shadow-neo p-6 overflow-hidden flex items-center justify-center"
+        >
           
           {/* Grid Background */}
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(247,37,133,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(247,37,133,0.05)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(rgba(247,37,133,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(247,37,133,0.05)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none select-none" />
           
           {/* Floating cyber owl in background */}
           <motion.img 
+            aria-hidden="true"
             src="/src/assets/images/owl.png" 
-            alt="Cyber Owl" 
-            className="absolute top-8 right-6 w-32 h-auto object-contain z-10 opacity-70 filter drop-shadow-[0_0_10px_rgba(123,47,247,0.5)]"
+            alt="" 
+            className="absolute top-8 right-6 w-32 h-auto object-contain z-10 opacity-70 filter drop-shadow-[0_0_10px_rgba(123,47,247,0.5)] select-none pointer-events-none"
             animate={{
               y: [0, -12, 0],
               rotate: [0, 2, -2, 0],
@@ -86,23 +98,23 @@ export default function ProductDisplay() {
               ease: "easeInOut"
             }}
           />
-
+ 
           {/* Standing scientists left/right observing */}
-          <div className="absolute bottom-4 left-4 z-20 w-24 opacity-80">
+          <div aria-hidden="true" className="absolute bottom-4 left-4 z-20 w-24 opacity-80 select-none pointer-events-none">
             <img 
               src="/src/assets/images/scientist_tablet_man.png" 
-              alt="Scientist Tablet" 
+              alt="" 
               className="w-full h-auto object-contain"
             />
           </div>
-          <div className="absolute bottom-4 right-4 z-20 w-24 opacity-80">
+          <div aria-hidden="true" className="absolute bottom-4 right-4 z-20 w-24 opacity-80 select-none pointer-events-none">
             <img 
               src="/src/assets/images/scientist_thinking_woman.png" 
-              alt="Scientist Thinking" 
+              alt="" 
               className="w-full h-auto object-contain"
             />
           </div>
-
+ 
           {/* Central Character display with cross-fade */}
           <div className="relative w-[70%] h-[75%] flex items-center justify-center z-10 bottom-6">
             <AnimatePresence mode="wait">
@@ -117,7 +129,7 @@ export default function ProductDisplay() {
                 >
                   <img 
                     src="/src/assets/images/robot_gaming_controller.png" 
-                    alt="Character playing controller" 
+                    alt="Robot character playing with a controller" 
                     className="w-full h-full object-contain filter drop-shadow-[0_0_12px_rgba(123,47,247,0.4)]"
                   />
                 </motion.div>
@@ -132,19 +144,19 @@ export default function ProductDisplay() {
                 >
                   <img 
                     src="/src/assets/images/robot_sword.png" 
-                    alt="Character sitting with sword" 
+                    alt="Robot character sitting with a sword active" 
                     className="w-full h-full object-contain filter drop-shadow-[0_0_12px_rgba(247,37,133,0.4)]"
                   />
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
-
+ 
           {/* Mode label indicator overlay */}
           <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black border-2 border-twny-purple/40 px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-widest text-[#00f3ff] uppercase shadow-[0_0_10px_rgba(0,243,255,0.2)]">
             {activeMode === 'telemetry' ? 'STATUS: Telemetry Sync' : 'STATUS: Combat Active'}
           </div>
-
+ 
         </div>
       </div>
     </div>

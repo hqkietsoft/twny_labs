@@ -1,0 +1,27 @@
+# Agent Guidelines: Semantic HTML5 & AI/SEO Optimization Rules
+
+When writing or modifying HTML/React components in this project, adhere strictly to these rules:
+
+1. **100% Semantic HTML5 Tags**:
+   - Avoid generic `div` elements for structural/layout purposes when semantic alternatives exist.
+   - Use `<header>` for navigation and site banners.
+   - Use `<nav>` specifically for navigation link groups.
+   - Use `<main>` to wrap the main unique content of the page.
+   - Use `<section>` to group related content under a heading (must have an accessible header, e.g. `h2` or `h3`).
+   - Use `<article>` for self-contained content (like cards, blog posts, testimonials).
+   - Use `<footer>` for the site footer or section footers.
+   - Use `<time>` for dates and times.
+   - Use `<data value="...">` for machine-readable numbers/scores.
+
+2. **No Useless Divs**:
+   - Never wrap list elements in plain `div` tags when `<ul>` and `<li>` can be used.
+   - Do not use a `div` solely to style margins/paddings if the inner semantic element can hold those styles directly.
+
+3. **SEO & AI Search Engine Optimization**:
+   - Maintain a perfect heading hierarchy: one `<h1>` per page, followed by sequential `<h2>`, `<h3>`, etc.
+   - Add rich metadata using **JSON-LD Schema Markup** (e.g., Organization, Product, WebSite schemas) to structure data for AI models (Perplexity, Gemini, OpenAI Search).
+   - Add clear OpenGraph (OG) and Twitter card meta tags in `index.html`.
+
+4. **Accessibility (a11y) & Clean Scraping**:
+   - Set `aria-hidden="true"` on purely visual decorations (glows, ambient lights, HUD brackets, background silhouettes, coordinate text, particles) so that screen readers and AI text scrapers do not waste bandwidth on noise.
+   - Provide descriptive `aria-label` tags for buttons, forms, and custom interactive widgets.

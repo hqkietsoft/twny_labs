@@ -9,8 +9,10 @@ export default function Insights() {
       className="relative min-h-screen w-full flex items-center justify-center py-20 px-6 bg-gradient-to-b from-[#0B0914] via-[#110e1e] to-[#0B0914] overflow-hidden"
     >
       {/* Decorative colored blobs in background */}
-      <div className="absolute top-[20%] left-[-10%] w-[35%] aspect-square rounded-full bg-twny-purple/10 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[20%] right-[-10%] w-[35%] aspect-square rounded-full bg-twny-pink/10 blur-[120px] pointer-events-none" />
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+        <div className="absolute top-[20%] left-[-10%] w-[35%] aspect-square rounded-full bg-twny-purple/10 blur-[120px]" />
+        <div className="absolute bottom-[20%] right-[-10%] w-[35%] aspect-square rounded-full bg-twny-pink/10 blur-[120px]" />
+      </div>
 
       {/* Main Container */}
       <div className="max-w-6xl w-full flex flex-col lg:flex-row items-center gap-16 z-10">
@@ -19,7 +21,7 @@ export default function Insights() {
         <div className="w-full lg:w-1/2 flex justify-center">
           <div className="relative group w-full max-w-[420px]">
             {/* Glowing neon halo behind character */}
-            <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-r from-twny-purple via-cyan-400 to-twny-pink opacity-20 blur-xl group-hover:opacity-35 transition-opacity duration-500" />
+            <div aria-hidden="true" className="absolute -inset-1 rounded-[32px] bg-gradient-to-r from-twny-purple via-cyan-400 to-twny-pink opacity-20 blur-xl group-hover:opacity-35 transition-opacity duration-500 pointer-events-none select-none" />
             <XrayViewer />
           </div>
         </div>
@@ -32,7 +34,7 @@ export default function Insights() {
               Analytics
             </span>
             <span className="text-twny-blue text-sm font-bold flex items-center">
-              <Cpu className="w-4 h-4 mr-1.5 animate-spin" style={{ animationDuration: '4s' }} />
+              <Cpu className="w-4 h-4 mr-1.5 animate-spin" style={{ animationDuration: '4s' }} aria-hidden="true" />
               Telemetry API
             </span>
           </div>
@@ -51,27 +53,27 @@ export default function Insights() {
           </p>
 
           {/* Core Telemetry Features List */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="flex items-start space-x-3 bg-twny-card/40 border-2 border-black/50 p-4 rounded-2xl shadow-neo hover:translate-y-[-2px] transition-all">
-              <div className="p-2 bg-twny-purple/20 text-twny-purple rounded-lg border border-twny-purple/40">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <li className="flex items-start space-x-3 bg-twny-card/40 border-2 border-black/50 p-4 rounded-2xl shadow-neo hover:translate-y-[-2px] transition-all">
+              <div aria-hidden="true" className="p-2 bg-twny-purple/20 text-twny-purple rounded-lg border border-twny-purple/40 select-none">
                 <BarChart3 className="w-5 h-5" />
               </div>
               <div>
                 <h4 className="font-bold text-white text-sm">Muscle Engagement API</h4>
                 <p className="text-slate-400 text-xs mt-0.5">Captures hand pressure & trigger response metrics.</p>
               </div>
-            </div>
+            </li>
 
-            <div className="flex items-start space-x-3 bg-twny-card/40 border-2 border-black/50 p-4 rounded-2xl shadow-neo hover:translate-y-[-2px] transition-all">
-              <div className="p-2 bg-twny-pink/20 text-twny-pink rounded-lg border border-twny-pink/40">
+            <li className="flex items-start space-x-3 bg-twny-card/40 border-2 border-black/50 p-4 rounded-2xl shadow-neo hover:translate-y-[-2px] transition-all">
+              <div aria-hidden="true" className="p-2 bg-twny-pink/20 text-twny-pink rounded-lg border border-twny-pink/40 select-none">
                 <ShieldAlert className="w-5 h-5" />
               </div>
               <div>
                 <h4 className="font-bold text-white text-sm">Mechanical Latency</h4>
                 <p className="text-slate-400 text-xs mt-0.5">Tracks switch bounce times and signal noise.</p>
               </div>
-            </div>
-          </div>
+            </li>
+          </ul>
 
           {/* Action buttons */}
           <div className="flex flex-wrap gap-4 pt-4 w-full">
